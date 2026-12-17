@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 580" fill="none">
+  <title>Conference Connect</title>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#23765e" opacity=".32"/>
+    </pattern>
+    <pattern id="code" width="18" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 0h7v26H0zm10 0h3v26h-3zm5 0h1v26h-1z" fill="#162c30"/>
+    </pattern>
+    <g id="pass">
+      <rect x="7" y="9" width="244" height="317" rx="23" fill="#162c30"/>
+      <rect width="244" height="317" rx="23" fill="#fffdf5" stroke="#162c30" stroke-width="4"/>
+      <path d="M2 65V23A21 21 0 0 1 23 2h198a21 21 0 0 1 21 21v42Z" fill="currentColor"/>
+      <rect x="86" y="22" width="72" height="14" rx="7" fill="#162c30"/>
+      <path d="M122-220V19" stroke="#162c30" stroke-width="52"/>
+      <path d="M122-220V19" stroke="currentColor" stroke-width="43"/>
+      <circle cx="122" cy="125" r="44" fill="currentColor"/>
+      <circle cx="122" cy="113" r="14" fill="#162c30"/>
+      <path d="M94 153a28 28 0 0 1 56 0q-28 25-56 0Z" fill="#162c30"/>
+      <path d="M49 194h146" stroke="#162c30" stroke-width="14" stroke-linecap="round"/>
+      <path d="M76 219h92" stroke="#627976" stroke-width="7" stroke-linecap="round"/>
+      <path d="M3 245h238" stroke="#162c30" stroke-width="2" stroke-dasharray="6 6"/>
+      <rect x="37" y="268" width="170" height="26" fill="url(#code)"/>
+    </g>
+  </defs>
+  <rect width="840" height="580" fill="#a5e9ce"/>
+  <rect width="840" height="580" fill="url(#dots)"/>
+  <use href="#pass" color="#ff8757" transform="translate(128 136) rotate(-13 122 158)"/>
+  <use href="#pass" color="#b2a1ff" transform="translate(450 113) rotate(13 122 158)"/>
+  <path d="M373 157h94a32 32 0 0 1 32 32v48a32 32 0 0 1-32 32h-29l-46 35 5-35h-24a32 32 0 0 1-32-32v-48a32 32 0 0 1 32-32Z" fill="#162c30" stroke="#fffdf5" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#fffdf5"><circle cx="385" cy="214" r="10"/><circle cx="420" cy="214" r="10"/><circle cx="455" cy="214" r="10"/></g>
+  <path d="m385 124-14-22m52 15 3-28m31 37 20-24" stroke="#162c30" stroke-linecap="round" stroke-width="8"/>
+</svg>
