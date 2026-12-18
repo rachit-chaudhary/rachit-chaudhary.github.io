@@ -41,7 +41,7 @@ function showProject() {
   }
   story.replaceChildren(source.content.cloneNode(true));
   const nextHash = projects[(index + 1) % projects.length];
-  const nextTitle = document.getElementById(nextHash.slice(1)).content.querySelector("h2").textContent;
+  const nextTitle = document.getElementById(nextHash.slice(1)).content.querySelector("small").textContent.split(" · ")[0];
   next.textContent = "Next project · " + nextTitle + " →";
   next.onclick = () => {
     history.replaceState(history.state, "", nextHash);
