@@ -1,9 +1,0 @@
-node_modules/
-.cache/
-dist/
-review/
-.codex/
-AGENTS.md
-*.log
-.env
-.env.*
