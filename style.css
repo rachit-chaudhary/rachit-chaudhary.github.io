@@ -1319,55 +1319,185 @@ main:has(.case) {
   text-align: center;
   margin-top: 10px;
 }
-.enlarge {
+.media-block {
+  width: 100%;
+  margin-inline: auto;
+  min-width: 0;
+}
+.media-block.align-left {
+  margin-left: 0;
+}
+.media-block.align-right {
+  margin-right: 0;
+}
+.size-small {
+  max-width: 440px;
+}
+.size-medium {
+  max-width: 780px;
+}
+.size-large {
+  max-width: 1080px;
+}
+.size-sticker {
+  max-width: 640px;
+}
+.size-banner {
+  width: auto;
+  margin-inline: calc(-1 * var(--pad));
+  justify-self: stretch;
+}
+:where(.media-block:not(.size-banner)) img,
+.inline-film video {
+  max-height: 75svh;
+  object-fit: contain;
+}
+.size-sticker img {
+  max-height: 48svh;
+}
+.media-block figcaption,
+.album-hint {
+  font-size: 14px;
+  color: var(--mute);
+  text-align: center;
+  margin-top: 10px;
+}
+.album-hint {
+  margin: 0 0 20px;
+  font-size: 16px;
+}
+.media-group {
+  width: min(100%, 1592px);
+  margin: 40px auto;
+}
+.media-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  align-items: start;
+}
+.media-row + .media-row {
+  margin-top: 16px;
+}
+.media-row .media-block {
+  margin: 0;
+  flex: var(--shape, 1.5) 1 0%;
+  max-width: calc(var(--shape, 1.5) * min(27vw, 420px, 60svh));
+}
+.media-row img {
+  height: auto;
+}
+.stickers .media-row {
+  align-items: center;
+  gap: 6%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.stickers .media-row + .media-row {
+  margin-top: 52px;
+}
+.stickers .media-block {
+  max-width: 55%;
+  flex: var(--shape, 1) 1 0%;
+}
+.stickers .media-block:only-child {
+  max-width: 72%;
+}
+.enlarge,
+.inline-film {
   display: block;
   width: 100%;
+}
+.enlarge {
   cursor: zoom-in;
+}
+.inline-film {
+  position: relative;
+  background: #080808;
+}
+.size-banner .inline-film video {
+  max-height: none;
+}
+.inline-film span {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  color: white;
+  text-shadow: 0 0 8px #000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.inline-film svg {
+  width: 11px;
+  height: 11px;
+  filter: drop-shadow(0 0 3px #000);
 }
 .lightbox {
   color: white;
-}
-.pager {
-  position: fixed;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  background: #111;
-  font-size: 14px;
-}
-.pager button {
-  height: 44px;
-  width: 48px;
-}
-.lightbox {
   inset: 0;
   width: 100%;
   height: 100dvh;
   overflow: auto;
-  background: #101012f7;
+  background: #0d0d0d;
+  font-size: 14px;
+  font-weight: 700;
+  overscroll-behavior: contain;
+}
+.lightbox .dismiss,
+.pager {
+  position: fixed;
+  z-index: 2;
+  background: #0d0d0d;
 }
 .lightbox .dismiss {
-  position: fixed;
-  right: 20px;
-  top: 15px;
-  background: #1b1b1b;
-  padding: 12px 22px;
-  z-index: 2;
+  right: 12px;
+  top: 0;
+  padding: 0 12px;
+  height: 48px;
+}
+.pager {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  white-space: nowrap;
+}
+.pager span {
+  color: #a3a3a3;
+  font-variant-numeric: tabular-nums;
+}
+.pager button {
+  height: 56px;
+  padding: 0 12px;
+}
+.lightbox :is(.dismiss, .pager button):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lightbox :focus-visible {
+  outline-offset: -3px;
 }
 .fit,
 .zoom {
   display: flex;
-  margin: auto;
-  min-height: 100dvh;
+  margin: 48px auto 56px;
 }
 .fit {
   cursor: zoom-in;
+  max-width: calc(100% - 48px);
+  height: calc(100dvh - 104px);
+  touch-action: pan-y pinch-zoom;
 }
 .fit img {
   object-fit: contain;
-  max-height: 92dvh;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
 }
 .zoom {
   cursor: zoom-out;
@@ -1377,6 +1507,36 @@ main:has(.case) {
   max-width: none;
   width: auto;
   min-width: 135vw;
+}
+@media (max-width: 809.98px) {
+  .media-group {
+    margin: 24px auto;
+  }
+  .media-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .media-row .media-block,
+  .stickers .media-block,
+  .stickers .media-block:only-child {
+    max-width: 100%;
+    flex: none;
+  }
+  .media-row + .media-row {
+    margin-top: 12px;
+  }
+  .stickers .media-row {
+    gap: 32px;
+  }
+  .media-row img {
+    max-height: 62svh;
+  }
+  .pager {
+    gap: 18px;
+  }
+  .album-hint {
+    font-size: 14px;
+  }
 }
 @media (max-width: 1199px) {
   .bio {
